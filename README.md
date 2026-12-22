@@ -80,3 +80,9 @@ Or, with `mbc` configured against the instance:
 ```
 
 The bot needs to be invited to the rooms where it should answer.
+
+## Releases
+
+Pushing a tag `v<version>` (matching `version` in `maubot.yaml`) runs the
+Release workflow: tests, `mbc build`, and a GitHub release with the `.mbp`
+attached as a downloadable asset.

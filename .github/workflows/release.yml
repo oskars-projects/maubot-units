@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "maubot==0.6.1" pytest pytest-asyncio
+
+      - name: Check tag matches plugin version
+        run: |
+          version=$(awk '/^version:/ {print $2}' maubot.yaml)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match maubot.yaml version ${version}" >&2
+            exit 1
+          fi
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Build plugin
+        run: mbc build
+
+      - name: Create GitHub release with .mbp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" ./*.mbp --title "${GITHUB_REF_NAME}" --generate-notes
