@@ -1,0 +1,14 @@
+# Reply to bare messages like "5 km to mi" without a command prefix.
+# Only messages that are entirely a conversion ("<number> <unit> [to <unit>]")
+# are answered; anything else is left to the other bots and users in the room.
+passive_enabled: true
+
+# How many alternative units to list when no target unit is given ("!u 10 kg").
+max_alternatives: 3
+
+# Convert fiat currencies and crypto (e.g. "100 USD to EUR", "0.5 BTC to EUR",
+# "1 ETH to BTC") using live exchange rates from fawazahmed0/currency-api.
+currency_enabled: true
+
+# How often to refresh the exchange rates, in hours.
+currency_refresh_hours: 6
